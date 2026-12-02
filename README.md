@@ -1,11 +1,12 @@
-# Photoquiz
+# Photoquiz — carnet de souvenirs
 
-Un quiz à partir de ses propres photos : retrouver le lieu, l'année, l'événement, les personnes, remettre des photos dans l'ordre… Pour se remémorer ses voyages, ou faire parler la famille autour de vieilles photos.
+Un jeu de mémoire à partir de ses propres photos : où était-ce, en quelle année, avec qui ? Pour se remémorer ses voyages, ou faire parler la famille autour de vieilles photos.
 
 ## Fonctionnement
 
 - **Albums** : des ensembles de photos (« Voyages des parents », « Famille », « Amis »…). Une photo peut être dans plusieurs albums.
-- **Joueurs** : chacun reçoit un lien secret (`https://…/?k=…`) et ne voit que les albums qu'on lui attribue. Pas de mot de passe à retenir.
+- **Albums publics** : visibles par tous, sans lien. Ils servent de vitrine (voir l'album d'exemple des capitales d'Europe).
+- **Joueurs** : chacun reçoit un lien secret (`https://…/?k=…`) et voit les albums qu'on lui attribue, plus les albums publics. Pas de mot de passe à retenir.
 - **Administration** (`admin.html`, protégée par mot de passe) : upload par glisser-déposer, éditeur des informations de chaque photo (édition par lot possible), gestion des albums et des joueurs.
 
 ### Jeux
@@ -20,7 +21,7 @@ Un quiz à partir de ses propres photos : retrouver le lieu, l'année, l'événe
 | Qui est-ce ? | 4 choix. |
 | Partie mixte | 10 questions de tous types. |
 
-Un jeu n'est proposé que si les photos sont assez renseignées. Les photos ratées ou jamais vues reviennent plus souvent (statistiques gardées dans le navigateur).
+Un jeu n'est proposé que si les photos sont assez renseignées. Les photos ratées ou jamais vues reviennent plus souvent, et le meilleur score de chaque jeu est retenu (dans le navigateur). Clavier : 1–4 pour répondre, Entrée pour continuer.
 
 ### Upload
 
@@ -30,23 +31,52 @@ Tout se fait dans le navigateur avant l'envoi :
 - détection des doublons (empreinte SHA-256 de l'original) ;
 - pays et ville déduits du GPS via OpenStreetMap Nominatim (1 requête/s).
 
+Pour un gros lot déjà décrit (ou l'album d'exemple), il existe aussi un import en ligne de commande (voir plus bas).
+
 ## Installation (hébergement mutualisé)
 
 Prérequis : PHP ≥ 8.0 avec PDO SQLite (presque toujours activé), Apache, HTTPS.
 
-1. Copier tous les fichiers dans un dossier du site (par ex. `/photoquiz/`), sauf `data/`.
+1. Copier le **contenu du dossier `public/`** dans un dossier du site (par ex. `/photoquiz/`).
 2. Ouvrir `https://…/photoquiz/admin.html` **tout de suite** : la première visite demande de choisir le mot de passe administrateur.
 3. Créer des albums, des joueurs, uploader des photos.
 
-Les données (base SQLite + photos) sont dans `data/`, créé automatiquement et interdit d'accès direct (`.htaccess`). Les images passent par `img.php`, qui vérifie le lien du joueur. Pour placer les données hors de la racine web, copier `config.sample.php` en `config.php`.
+Les données (base SQLite + photos) sont dans `data/`, créé automatiquement et interdit d'accès direct (`.htaccess`) : vérifier que `https://…/photoquiz/data/photoquiz.sqlite` renvoie bien une erreur 403. Les images passent par `img.php`, qui vérifie les droits. Pour placer les données hors de la racine web, copier `config.sample.php` en `config.php`.
 
-Sauvegarde : il suffit de copier le dossier `data/`.
+Sauvegarde : il suffit de copier le dossier `data/`. Le schéma de la base est mis à jour automatiquement (migrations) lors d'une nouvelle version.
 
 Si les gros envois échouent, vérifier `upload_max_filesize` / `post_max_size` (une photo réduite fait ~0,5–1 Mo).
 
-## Fichiers
+## Album d'exemple : capitales d'Europe
 
-- `index.html`, `play.js` — le jeu
-- `admin.html`, `admin.js` — l'administration
-- `api.php` — API JSON ; `img.php` — service des images ; `lib.php` — base et sessions
-- `common.js`, `style.css` — partagés
+46 capitales, photos Wikimedia Commons (auteur et licence affichés dans le jeu).
+
+```sh
+pip install pillow
+python tools/fetch_wikimedia.py examples/capitales-europe.json     # télécharge les images et les crédits
+python tools/import_photos.py https://exemple.fr/photoquiz examples/capitales-europe/photos.json --public
+```
+
+Pour changer une image, ajouter `"image": "Nom du fichier sur Commons.jpg"` à l'entrée dans `examples/capitales-europe.json` et relancer `fetch_wikimedia.py`. `import_photos.py` sert aussi pour n'importe quel lot de photos décrit dans un fichier JSON (voir l'aide `--help`).
+
+## Développement
+
+Pas d'étape de compilation : HTML, CSS et modules JavaScript servis tels quels.
+
+```sh
+npm test          # tests (logique du jeu + API PHP sur une base jetable)
+npm run serve     # serveur local http://127.0.0.1:8123, données dans .local-data/
+```
+
+Il faut Node ≥ 20 et PHP ≥ 8.0 (variable `PHP` si `php` n'est pas dans le PATH). Les tests tournent aussi sur GitHub Actions.
+
+### Organisation
+
+- `public/` — ce qui est déployé
+  - `index.html`, `assets/play.js` — le jeu ; `assets/game.js` — sa logique (pure, testée)
+  - `admin.html`, `assets/admin.js` — l'administration
+  - `api.php` — API JSON ; `img.php` — service des images ; `lib.php` — base, migrations, sessions
+  - `assets/common.js`, `assets/icons.js`, `assets/style.css`, `assets/admin.css`
+- `tests/` — tests (`node --test`), serveur de développement
+- `tools/` — récupération Wikimedia et import en ligne de commande
+- `examples/` — albums d'exemple
