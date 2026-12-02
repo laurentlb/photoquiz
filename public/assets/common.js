@@ -1,9 +1,10 @@
-// Fonctions partagées entre le jeu et l'administration.
+// Fonctions partagées entre le jeu et l'administration (et les tests).
 
-const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
+export const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
   'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const MONTHS_SHORT = ['JANV', 'FÉVR', 'MARS', 'AVR', 'MAI', 'JUIN', 'JUIL', 'AOÛT', 'SEPT', 'OCT', 'NOV', 'DÉC'];
 
-async function api(action, body, params = {}) {
+export async function api(action, body, params = {}) {
   const qs = new URLSearchParams({ a: action, ...params });
   const opts = { headers: { 'X-Photoquiz': '1' } };
   if (body instanceof FormData) {
@@ -25,13 +26,13 @@ async function api(action, body, params = {}) {
   return data;
 }
 
-function esc(s) {
+export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
-// « 14 juillet 1985 », « juillet 1985 », « vers 1985 »…
-function formatDate(p) {
+/** « 14 juillet 1985 », « juillet 1985 », « vers 1985 »… */
+export function formatDate(p) {
   if (!p.year) return '';
   let s = '';
   if (p.month) {
@@ -41,24 +42,25 @@ function formatDate(p) {
   return p.approx ? 'vers ' + s : s;
 }
 
-function formatPlace(p) {
+/** Date courte pour un tampon : « NOV 2026 », « 1985 », « ~1985 ». */
+export function stampDate(p) {
+  if (!p.year) return '';
+  if (p.approx) return '~' + p.year;
+  return (p.month ? MONTHS_SHORT[p.month - 1] + ' ' : '') + p.year;
+}
+
+export function formatPlace(p) {
   return [p.place, p.city, p.country].filter(Boolean).join(', ');
 }
 
-function shuffle(arr) {
+export function shuffle(arr, rng = Math.random) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rng() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
 }
 
-function $(sel, root = document) { return root.querySelector(sel); }
-function $$(sel, root = document) { return [...root.querySelectorAll(sel)]; }
-
-function h(html) {
-  const t = document.createElement('template');
-  t.innerHTML = html.trim();
-  return t.content.firstElementChild;
-}
+export const $ = (sel, root = document) => root.querySelector(sel);
+export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];

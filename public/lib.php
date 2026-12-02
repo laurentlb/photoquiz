@@ -115,10 +115,18 @@ function start_session(bool $write = false): void
     session_start($write ? [] : ['read_and_close' => true]);
 }
 
+/** Marque de session liée au mot de passe actuel : changer le mot de passe déconnecte tout le monde. */
+function admin_marker(): ?string
+{
+    $hash = get_setting('admin_hash');
+    return $hash === null ? null : hash('sha256', $hash);
+}
+
 function is_admin(): bool
 {
     start_session();
-    return !empty($_SESSION['admin']);
+    $marker = admin_marker();
+    return $marker !== null && is_string($_SESSION['admin'] ?? null) && hash_equals($marker, $_SESSION['admin']);
 }
 
 function new_token(): string

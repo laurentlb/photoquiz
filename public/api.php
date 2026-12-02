@@ -193,7 +193,7 @@ try {
             set_setting('admin_hash', password_hash($pw, PASSWORD_DEFAULT));
             start_session(true);
             session_regenerate_id(true);
-            $_SESSION['admin'] = true;
+            $_SESSION['admin'] = admin_marker();
             out(['ok' => true]);
 
         case 'login':
@@ -205,7 +205,7 @@ try {
             }
             start_session(true);
             session_regenerate_id(true);
-            $_SESSION['admin'] = true;
+            $_SESSION['admin'] = admin_marker();
             out(['ok' => true]);
 
         case 'logout':
