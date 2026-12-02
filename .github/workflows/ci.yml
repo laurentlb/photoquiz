@@ -40,14 +40,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Vérification de la configuration
+        id: check
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
         run: |
           if [ -z "$FTP_SERVER" ]; then
-            echo "::error::Secret FTP_SERVER absent : déploiement impossible (voir README, section Déploiement)."
-            exit 1
+            echo "::warning::Secrets FTP non configurés : déploiement ignoré (voir README, section Déploiement)."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Envoi FTP
+        if: steps.check.outputs.ok == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
