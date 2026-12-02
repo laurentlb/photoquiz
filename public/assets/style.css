@@ -20,7 +20,7 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--paper); }
+html { background: var(--paper); overflow-x: clip; }
 body {
   margin: 0; color: var(--ink); font: 400 18px/1.5 var(--serif);
   font-optical-sizing: auto;
@@ -191,7 +191,7 @@ button:disabled { cursor: default; }
 .stage .print-photo { display: flex; justify-content: center; }
 
 /* Tampon postal. */
-.stamp-slot { position: absolute; right: -44px; top: -34px; width: 270px; color: var(--red); pointer-events: none;
+.stamp-slot { position: absolute; right: 10px; bottom: -30px; width: 300px; color: var(--red); pointer-events: none;
   opacity: 0; filter: drop-shadow(0 0 1px rgba(251, 247, 239, .9)); }
 .stamp-slot.stamped { animation: stamp .55s cubic-bezier(.3, 1.4, .5, 1) .2s forwards; }
 .postmark { width: 100%; display: block; font-family: var(--serif); }
@@ -340,7 +340,7 @@ button:disabled { cursor: default; }
   .stage { flex-direction: column; gap: 18px; padding: 16px; }
   .stage .print { position: static; width: 100%; }
   .stage .print-photo img { max-height: 58vh; }
-  .stamp-slot { width: 190px; right: -10px; top: -20px; }
+  .stamp-slot { width: 180px; right: 6px; bottom: -16px; }
   .side { min-width: 0; max-width: none; width: 100%; }
   .prompt { font-size: 1.7em; }
   .table { grid-template-columns: repeat(2, 1fr); gap: 20px; }

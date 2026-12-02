@@ -107,7 +107,7 @@ function home() {
           : '<p class="lead">Aucun album pour l\'instant… revenez bientôt.</p>'}
       </section>
 
-      <section>
+      <section class="${albums.length ? '' : 'hidden'}">
         <h2 class="section-title">À quoi joue-t-on ?</h2>
         <div class="tickets">${Object.entries(GAMES).map(([k, g]) => {
           const ok = available(k, G.photos);
@@ -152,7 +152,7 @@ function albumCard(a) {
   const covers = a.covers.slice(0, 3).reverse();
   return `<button class="album${on ? ' on' : ''}" data-id="${a.id}" aria-pressed="${on}">
     <span class="stack">${covers.map((id, i) =>
-      `<img src="${imgUrl(id, true)}" alt="" loading="lazy" style="--r:${(i - covers.length + 1) * 5 + 2}deg">`).join('')
+      `<img src="${imgUrl(id, true)}" alt="" loading="lazy" style="--r:${(i - covers.length + 1) * 7 + 2}deg">`).join('')
       || '<span class="stack-empty"></span>'}</span>
     <span class="album-name">${esc(a.name)}</span>
     <span class="album-meta">${a.count} photo${a.count > 1 ? 's' : ''}${a.public && G.info.name ? ' · public' : ''}</span>
@@ -238,7 +238,7 @@ function showQuestion() {
         else if (x !== b) x.classList.add('faded');
       });
       if (!ok) b.classList.add('bad');
-      reveal(q, ok ? 100 : 0, ok ? verdictFor(100) : `C'était ${q.answer}.`);
+      reveal(q, ok ? 100 : 0, ok ? verdictFor(100) : `Réponse : ${q.answer}`);
     });
   } else if (q.type === 'year') {
     const mid = Math.round((q.min + q.max) / 2);

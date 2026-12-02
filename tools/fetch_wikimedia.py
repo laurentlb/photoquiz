@@ -207,7 +207,7 @@ def main():
         })
 
     manifest = {"album": spec["album"], "description": spec.get("description"), "photos": photos}
-    (out_dir / "photos.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out_dir / "photos.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(photos)} photos prêtes dans {out_dir}")
     if missing:
         print("Sans image : " + ", ".join(missing), file=sys.stderr)

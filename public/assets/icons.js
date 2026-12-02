@@ -22,15 +22,15 @@ export const ICONS = {
 
 /** Tampon d'oblitération : texte circulaire (lieu) et date au centre. */
 export function postmark(top, center, id) {
-  const t = String(top || '').toUpperCase().slice(0, 26);
+  const t = String(top || '').toUpperCase().slice(0, 22);
   const c = String(center || '');
   return `<svg class="postmark" viewBox="0 0 220 120" aria-hidden="true">
-    <defs><path id="pm-${id}" d="M 22 60 A 38 38 0 1 1 98 60"/></defs>
-    <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="3"/>
+    <defs><path id="pm-${id}" d="M 25 62 A 35 35 0 1 1 95 62"/></defs>
+    <circle cx="60" cy="60" r="52" fill="#fbf7ef" fill-opacity=".55" stroke="currentColor" stroke-width="3"/>
     <circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <text font-size="${t.length > 16 ? 10 : 12.5}" letter-spacing="1.5" fill="currentColor">
+    <text font-size="${t.length > 14 ? 11 : 15}" font-weight="600" letter-spacing="1" fill="currentColor">
       <textPath href="#pm-${id}" startOffset="50%" text-anchor="middle">${escXml(t)}</textPath></text>
-    <text x="60" y="${c ? 70 : 66}" text-anchor="middle" font-size="${c.length > 8 ? 15 : 19}" font-weight="700"
+    <text x="60" y="${c ? 70 : 66}" text-anchor="middle" font-size="${c.length > 8 ? 17 : 22}" font-weight="700"
       fill="currentColor">${escXml(c || '✶')}</text>
     <path d="M60 84 l-4 6 h8z" fill="currentColor"/>
     ${[0, 1, 2, 3].map(i => `<path d="M118 ${36 + i * 16} q12 -7 24 0 t24 0 t24 0 t24 0" fill="none"
