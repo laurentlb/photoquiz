@@ -3,51 +3,241 @@
   "description": "Un album de démonstration : reconnaîtrez-vous ces capitales ? Photos Wikimedia Commons.",
   "source_wiki": "fr",
   "items": [
-    { "city": "Amsterdam", "country": "Pays-Bas", "wiki": "Amsterdam" },
-    { "city": "Andorre-la-Vieille", "country": "Andorre", "wiki": "Andorre-la-Vieille" },
-    { "city": "Athènes", "country": "Grèce", "wiki": "Athènes" },
-    { "city": "Belgrade", "country": "Serbie", "wiki": "Belgrade" },
-    { "city": "Berlin", "country": "Allemagne", "wiki": "Berlin" },
-    { "city": "Berne", "country": "Suisse", "wiki": "Berne" },
-    { "city": "Bratislava", "country": "Slovaquie", "wiki": "Bratislava" },
-    { "city": "Bruxelles", "country": "Belgique", "wiki": "Bruxelles" },
-    { "city": "Bucarest", "country": "Roumanie", "wiki": "Bucarest" },
-    { "city": "Budapest", "country": "Hongrie", "wiki": "Budapest" },
-    { "city": "Chișinău", "country": "Moldavie", "wiki": "Chișinău" },
-    { "city": "Copenhague", "country": "Danemark", "wiki": "Copenhague" },
-    { "city": "Dublin", "country": "Irlande", "wiki": "Dublin" },
-    { "city": "Helsinki", "country": "Finlande", "wiki": "Helsinki" },
-    { "city": "Kiev", "country": "Ukraine", "wiki": "Kiev" },
-    { "city": "La Valette", "country": "Malte", "wiki": "La Valette" },
-    { "city": "Lisbonne", "country": "Portugal", "wiki": "Lisbonne" },
-    { "city": "Ljubljana", "country": "Slovénie", "wiki": "Ljubljana" },
-    { "city": "Londres", "country": "Royaume-Uni", "wiki": "Londres" },
-    { "city": "Luxembourg", "country": "Luxembourg", "wiki": "Luxembourg (ville)" },
-    { "city": "Madrid", "country": "Espagne", "wiki": "Madrid" },
-    { "city": "Minsk", "country": "Biélorussie", "wiki": "Minsk" },
-    { "city": "Monaco", "country": "Monaco", "wiki": "Monaco" },
-    { "city": "Moscou", "country": "Russie", "wiki": "Moscou" },
-    { "city": "Nicosie", "country": "Chypre", "wiki": "Nicosie" },
-    { "city": "Oslo", "country": "Norvège", "wiki": "Oslo" },
-    { "city": "Paris", "country": "France", "wiki": "Paris" },
-    { "city": "Podgorica", "country": "Monténégro", "wiki": "Podgorica" },
-    { "city": "Prague", "country": "Tchéquie", "wiki": "Prague" },
-    { "city": "Pristina", "country": "Kosovo", "wiki": "Pristina" },
-    { "city": "Reykjavik", "country": "Islande", "wiki": "Reykjavik" },
-    { "city": "Riga", "country": "Lettonie", "wiki": "Riga" },
-    { "city": "Rome", "country": "Italie", "wiki": "Rome" },
-    { "city": "Saint-Marin", "country": "Saint-Marin", "wiki": "Saint-Marin (ville)" },
-    { "city": "Sarajevo", "country": "Bosnie-Herzégovine", "wiki": "Sarajevo" },
-    { "city": "Skopje", "country": "Macédoine du Nord", "wiki": "Skopje" },
-    { "city": "Sofia", "country": "Bulgarie", "wiki": "Sofia" },
-    { "city": "Stockholm", "country": "Suède", "wiki": "Stockholm" },
-    { "city": "Tallinn", "country": "Estonie", "wiki": "Tallinn" },
-    { "city": "Tirana", "country": "Albanie", "wiki": "Tirana" },
-    { "city": "Vaduz", "country": "Liechtenstein", "wiki": "Vaduz" },
-    { "city": "Varsovie", "country": "Pologne", "wiki": "Varsovie" },
-    { "city": "Vatican", "country": "Vatican", "wiki": "Vatican" },
-    { "city": "Vienne", "country": "Autriche", "wiki": "Vienne (Autriche)" },
-    { "city": "Vilnius", "country": "Lituanie", "wiki": "Vilnius" },
-    { "city": "Zagreb", "country": "Croatie", "wiki": "Zagreb" }
+    {
+      "city": "Amsterdam",
+      "country": "Pays-Bas",
+      "wiki": "Amsterdam",
+      "image": "Colorful canal houses at golden hour in Damrak avenue Amsterdam the Netherlands.jpg"
+    },
+    {
+      "city": "Andorre-la-Vieille",
+      "country": "Andorre",
+      "wiki": "Andorre-la-Vieille"
+    },
+    {
+      "city": "Athènes",
+      "country": "Grèce",
+      "wiki": "Athènes"
+    },
+    {
+      "city": "Belgrade",
+      "country": "Serbie",
+      "wiki": "Belgrade",
+      "image": "Temple of Saint Sava (Crkva Svetog Save, Beograd).jpg"
+    },
+    {
+      "city": "Berlin",
+      "country": "Allemagne",
+      "wiki": "Berlin"
+    },
+    {
+      "city": "Berne",
+      "country": "Suisse",
+      "wiki": "Berne",
+      "image": "Altstadt Bern (Südostseite).jpg"
+    },
+    {
+      "city": "Bratislava",
+      "country": "Slovaquie",
+      "wiki": "Bratislava"
+    },
+    {
+      "city": "Bruxelles",
+      "country": "Belgique",
+      "wiki": "Bruxelles"
+    },
+    {
+      "city": "Bucarest",
+      "country": "Roumanie",
+      "wiki": "Bucarest"
+    },
+    {
+      "city": "Budapest",
+      "country": "Hongrie",
+      "wiki": "Budapest"
+    },
+    {
+      "city": "Chișinău",
+      "country": "Moldavie",
+      "wiki": "Chișinău"
+    },
+    {
+      "city": "Copenhague",
+      "country": "Danemark",
+      "wiki": "Copenhague"
+    },
+    {
+      "city": "Dublin",
+      "country": "Irlande",
+      "wiki": "Dublin"
+    },
+    {
+      "city": "Helsinki",
+      "country": "Finlande",
+      "wiki": "Helsinki"
+    },
+    {
+      "city": "Kiev",
+      "country": "Ukraine",
+      "wiki": "Kiev"
+    },
+    {
+      "city": "La Valette",
+      "country": "Malte",
+      "wiki": "La Valette"
+    },
+    {
+      "city": "Lisbonne",
+      "country": "Portugal",
+      "wiki": "Lisbonne",
+      "image": "Lissabon - Alfama - Largo Santa Luzia - Streetcar - 1.jpg"
+    },
+    {
+      "city": "Ljubljana",
+      "country": "Slovénie",
+      "wiki": "Ljubljana"
+    },
+    {
+      "city": "Londres",
+      "country": "Royaume-Uni",
+      "wiki": "Londres"
+    },
+    {
+      "city": "Luxembourg",
+      "country": "Luxembourg",
+      "wiki": "Luxembourg (ville)"
+    },
+    {
+      "city": "Madrid",
+      "country": "Espagne",
+      "wiki": "Madrid"
+    },
+    {
+      "city": "Minsk",
+      "country": "Biélorussie",
+      "wiki": "Minsk"
+    },
+    {
+      "city": "Monaco",
+      "country": "Monaco",
+      "wiki": "Monaco"
+    },
+    {
+      "city": "Moscou",
+      "country": "Russie",
+      "wiki": "Moscou"
+    },
+    {
+      "city": "Nicosie",
+      "country": "Chypre",
+      "wiki": "Nicosie"
+    },
+    {
+      "city": "Oslo",
+      "country": "Norvège",
+      "wiki": "Oslo"
+    },
+    {
+      "city": "Paris",
+      "country": "France",
+      "wiki": "Paris"
+    },
+    {
+      "city": "Podgorica",
+      "country": "Monténégro",
+      "wiki": "Podgorica"
+    },
+    {
+      "city": "Prague",
+      "country": "Tchéquie",
+      "wiki": "Prague"
+    },
+    {
+      "city": "Pristina",
+      "country": "Kosovo",
+      "wiki": "Pristina"
+    },
+    {
+      "city": "Reykjavik",
+      "country": "Islande",
+      "wiki": "Reykjavik"
+    },
+    {
+      "city": "Riga",
+      "country": "Lettonie",
+      "wiki": "Riga"
+    },
+    {
+      "city": "Rome",
+      "country": "Italie",
+      "wiki": "Rome"
+    },
+    {
+      "city": "Saint-Marin",
+      "country": "Saint-Marin",
+      "wiki": "Saint-Marin (ville)"
+    },
+    {
+      "city": "Sarajevo",
+      "country": "Bosnie-Herzégovine",
+      "wiki": "Sarajevo"
+    },
+    {
+      "city": "Skopje",
+      "country": "Macédoine du Nord",
+      "wiki": "Skopje"
+    },
+    {
+      "city": "Sofia",
+      "country": "Bulgarie",
+      "wiki": "Sofia"
+    },
+    {
+      "city": "Stockholm",
+      "country": "Suède",
+      "wiki": "Stockholm"
+    },
+    {
+      "city": "Tallinn",
+      "country": "Estonie",
+      "wiki": "Tallinn"
+    },
+    {
+      "city": "Tirana",
+      "country": "Albanie",
+      "wiki": "Tirana",
+      "image": "Tirana - Skanderbeg Square (Sheshi Skënderbej) - by Pudelek.jpg"
+    },
+    {
+      "city": "Vaduz",
+      "country": "Liechtenstein",
+      "wiki": "Vaduz"
+    },
+    {
+      "city": "Varsovie",
+      "country": "Pologne",
+      "wiki": "Varsovie"
+    },
+    {
+      "city": "Vatican",
+      "country": "Vatican",
+      "wiki": "Vatican"
+    },
+    {
+      "city": "Vienne",
+      "country": "Autriche",
+      "wiki": "Vienne (Autriche)",
+      "image": "Wien - Stephansdom (1).JPG"
+    },
+    {
+      "city": "Vilnius",
+      "country": "Lituanie",
+      "wiki": "Vilnius"
+    },
+    {
+      "city": "Zagreb",
+      "country": "Croatie",
+      "wiki": "Zagreb"
+    }
   ]
 }

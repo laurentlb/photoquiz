@@ -168,6 +168,13 @@ def main():
     print("Commons…")
     infos = commons_info([it["_image"] for it in items if it["_image"]])
 
+    # Fichier source de chaque image déjà téléchargée (d'après le photos.json précédent).
+    previous = out_dir / "photos.json"
+    sources = {}
+    if previous.exists():
+        for p in json.loads(previous.read_text(encoding="utf-8")).get("photos", []):
+            sources[Path(p["file"]).name] = p.get("source_file")
+
     photos, missing = [], []
     for it in items:
         info = infos.get(it["_image"] or "")
@@ -177,7 +184,8 @@ def main():
         ext = ".png" if info["url"].lower().endswith(".png") else ".jpg"
         name = slug(it["city"]) + ext
         dest = img_dir / name
-        if not dest.exists():
+        # Changer d'image source (champ "image") force un nouveau téléchargement.
+        if not dest.exists() or sources.get(name) != it["_image"]:
             print(f"  {it['city']} : {it['_image']}")
             try:
                 download(info["url"], dest)
@@ -185,6 +193,7 @@ def main():
                 missing.append(f"{it['city']} ({e})")
                 continue
             time.sleep(2)
+        sources[name] = it["_image"]
         photos.append({
             "file": f"images/{name}",
             "city": it["city"],

@@ -5,15 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Photoquiz — administration</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/admin.css">
 <script src="https://cdn.jsdelivr.net/npm/exifr@7/dist/lite.umd.js"></script>
-<script src="assets/common.js"></script>
-<script src="assets/admin.js" defer></script>
+<script type="module" src="assets/admin.js"></script>
 </head>
 <body class="admin">
 
 <div id="login" class="center-box hidden">
-  <h1>Photoquiz</h1>
+  <h1 class="brand">Photoquiz</h1>
+  <p class="brand-sub">administration</p>
   <p id="login-msg"></p>
   <form id="login-form">
     <input type="password" id="login-pw" placeholder="Mot de passe" autocomplete="current-password" required>
@@ -24,7 +29,7 @@
 
 <div id="app" class="hidden">
   <header class="topbar">
-    <strong>Photoquiz</strong>
+    <a class="brand" href="./" target="_blank" title="Voir le site">Photoquiz</a>
     <nav>
       <button data-tab="photos" class="tab active">Photos</button>
       <button data-tab="albums" class="tab">Albums</button>

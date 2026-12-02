@@ -1,4 +1,7 @@
 // Administration : upload, éditeur de photos, albums, joueurs.
+import { api, esc, formatDate, MONTHS, $, $$ } from './common.js';
+
+/* global exifr */
 
 const S = {
   photos: [],
@@ -101,7 +104,7 @@ function renderFilter() {
   const sel = $('#filter-album');
   const opts = [['all', `Toutes les photos (${S.photos.length})`],
     ['none', `Sans album (${S.photos.filter(p => !p.albums.length).length})`],
-    ...S.albums.map(a => [String(a.id), `${a.name} (${a.count})`])];
+    ...S.albums.map(a => [String(a.id), `${a.name} (${a.count})${a.public ? ' · public' : ''}`])];
   if (!opts.some(o => o[0] === S.filterAlbum)) S.filterAlbum = 'all';
   sel.innerHTML = opts.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('');
   sel.value = S.filterAlbum;
@@ -185,6 +188,7 @@ const FIELDS = [
   ['country', 'Pays', 'text', 'dl-country'], ['city', 'Ville', 'text', 'dl-city'],
   ['place', 'Lieu précis', 'text'], ['event', 'Événement', 'text', 'dl-event'],
   ['people', 'Personnes', 'text'], ['story', 'Anecdote', 'textarea'],
+  ['credit', 'Crédit (auteur, licence)', 'text'], ['credit_url', 'Lien vers la source', 'url'],
 ];
 
 function renderDatalists() {
@@ -199,7 +203,7 @@ function knownPeople() {
 }
 
 function commonValue(photos, k) {
-  const vals = photos.map(p => k === 'people' ? p.people.join(', ') : p[k]);
+  const vals = photos.map(p => k === 'people' ? p.people.join(', ') : k === 'credit_url' ? p.creditUrl : p[k]);
   return vals.every(v => v === vals[0]) ? { value: vals[0] } : { mixed: true };
 }
 
@@ -442,17 +446,32 @@ async function geocodeMissing(ids) {
 
 function renderAlbums() {
   $('#album-list').innerHTML = S.albums.map(a => `
-    <div class="card row" data-id="${a.id}">
-      <input class="al-name" value="${esc(a.name)}">
-      <input class="al-desc" value="${esc(a.description || '')}" placeholder="Description (facultatif)">
-      <span class="muted">${a.count} photo${a.count > 1 ? 's' : ''}</span>
-      <button class="al-save secondary">Renommer</button>
-      <button class="al-del danger">Supprimer</button>
+    <div class="card" data-id="${a.id}">
+      <div class="row">
+        <input class="al-name" value="${esc(a.name)}" aria-label="Nom">
+        <span class="muted nowrap">${a.count} photo${a.count > 1 ? 's' : ''}</span>
+      </div>
+      <input class="al-desc" value="${esc(a.description || '')}" placeholder="Description (facultatif)" aria-label="Description">
+      <div class="row">
+        <label class="nowrap"><input type="checkbox" class="al-public" ${a.public ? 'checked' : ''}>
+          Public : visible par tous, sans lien</label>
+        <span class="spacer"></span>
+        <button class="al-save secondary">Enregistrer</button>
+        <button class="al-del danger">Supprimer</button>
+      </div>
     </div>`).join('') || '<p class="muted">Aucun album pour l\'instant.</p>';
   $$('#album-list .card').forEach(card => {
     const id = +card.dataset.id;
     $('.al-save', card).onclick = async () => {
       await api('album_save', { id, name: $('.al-name', card).value, description: $('.al-desc', card).value });
+      await loadAll();
+    };
+    $('.al-public', card).onchange = async e => {
+      if (e.target.checked && !confirm('Rendre cet album public ? Toute personne qui ouvre le site verra ses photos et leurs informations.')) {
+        e.target.checked = false;
+        return;
+      }
+      await api('album_save', { id, public: e.target.checked });
       await loadAll();
     };
     $('.al-del', card).onclick = async () => {
