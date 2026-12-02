@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Photoquiz — administration</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/exifr@7/dist/lite.umd.js"></script>
+<script src="common.js"></script>
+<script src="admin.js" defer></script>
+</head>
+<body class="admin">
+
+<div id="login" class="center-box hidden">
+  <h1>Photoquiz</h1>
+  <p id="login-msg"></p>
+  <form id="login-form">
+    <input type="password" id="login-pw" placeholder="Mot de passe" autocomplete="current-password" required>
+    <button type="submit">Entrer</button>
+  </form>
+  <p class="error" id="login-err"></p>
+</div>
+
+<div id="app" class="hidden">
+  <header class="topbar">
+    <strong>Photoquiz</strong>
+    <nav>
+      <button data-tab="photos" class="tab active">Photos</button>
+      <button data-tab="albums" class="tab">Albums</button>
+      <button data-tab="players" class="tab">Joueurs</button>
+    </nav>
+    <button id="logout" class="link">Déconnexion</button>
+  </header>
+
+  <!-- Photos -->
+  <section id="tab-photos" class="tabpane">
+    <div class="photos-layout">
+      <div class="photos-main">
+        <div class="toolbar">
+          <select id="filter-album"></select>
+          <select id="filter-missing">
+            <option value="">Toutes</option>
+            <option value="date">Sans date</option>
+            <option value="place">Sans lieu</option>
+            <option value="event">Sans événement</option>
+          </select>
+          <span id="photo-count" class="muted"></span>
+          <span class="spacer"></span>
+          <button id="select-all" class="secondary">Tout sélectionner</button>
+          <label class="button">
+            Ajouter des photos…
+            <input type="file" id="file-input" accept="image/*" multiple hidden>
+          </label>
+        </div>
+        <div id="upload-status" class="upload-status hidden"></div>
+        <div id="grid" class="grid"></div>
+        <p id="grid-empty" class="muted hidden">Aucune photo ici. Glissez-déposez des photos sur cette page pour les ajouter.</p>
+      </div>
+      <aside id="panel" class="panel"></aside>
+    </div>
+    <div id="drop-overlay" class="drop-overlay hidden">Déposez les photos ici</div>
+  </section>
+
+  <!-- Albums -->
+  <section id="tab-albums" class="tabpane hidden">
+    <div class="narrow">
+      <h2>Albums</h2>
+      <p class="muted">Un album regroupe des photos. Chaque joueur n'a accès qu'aux albums que vous lui attribuez. Une photo peut être dans plusieurs albums.</p>
+      <div id="album-list"></div>
+      <form id="album-new" class="row">
+        <input id="album-new-name" placeholder="Nom du nouvel album" required>
+        <button type="submit">Créer</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Joueurs -->
+  <section id="tab-players" class="tabpane hidden">
+    <div class="narrow">
+      <h2>Joueurs</h2>
+      <p class="muted">Chaque joueur reçoit un lien secret, sans mot de passe. Envoyez-le-lui (ou mettez-le en favori sur sa tablette). Pour couper l'accès, générez un nouveau lien ou supprimez le joueur.</p>
+      <div id="player-list"></div>
+      <form id="player-new" class="row">
+        <input id="player-new-name" placeholder="Nom (ex. Papa et Maman)" required>
+        <button type="submit">Ajouter</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<datalist id="dl-country"></datalist>
+<datalist id="dl-city"></datalist>
+<datalist id="dl-event"></datalist>
+</body>
+</html>
