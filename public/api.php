@@ -14,6 +14,13 @@ function out($data): void
 
 function fail(string $msg, int $code = 400): void
 {
+    try {
+        if (db()->inTransaction()) {
+            db()->rollBack();
+        }
+    } catch (Throwable $e) {
+        // base inaccessible : rien à annuler
+    }
     http_response_code($code);
     out(['error' => $msg]);
 }
@@ -29,9 +36,11 @@ function require_post(): void
     }
 }
 
-function require_admin(): void
+function require_admin(bool $post = true): void
 {
-    require_post();
+    if ($post) {
+        require_post();
+    }
     if (!is_admin()) {
         fail('Connexion requise', 401);
     }
@@ -39,18 +48,12 @@ function require_admin(): void
 
 function int_or_null($v): ?int
 {
-    if ($v === null || $v === '') {
-        return null;
-    }
-    return (int)$v;
+    return ($v === null || $v === '') ? null : (int)$v;
 }
 
 function float_or_null($v): ?float
 {
-    if ($v === null || $v === '') {
-        return null;
-    }
-    return (float)$v;
+    return ($v === null || $v === '') ? null : (float)$v;
 }
 
 function str_or_null($v): ?string
@@ -72,6 +75,35 @@ function clean_people($v): ?string
     return $names ? implode(', ', $names) : null;
 }
 
+/** Champs modifiables d'une photo et leur conversion. */
+function photo_fields(): array
+{
+    return [
+        'year' => 'int_or_null', 'month' => 'int_or_null', 'day' => 'int_or_null',
+        'approx' => fn($v) => $v ? 1 : 0,
+        'lat' => 'float_or_null', 'lon' => 'float_or_null',
+        'country' => 'str_or_null', 'city' => 'str_or_null', 'place' => 'str_or_null',
+        'event' => 'str_or_null', 'people' => 'clean_people', 'story' => 'str_or_null',
+        'credit' => 'str_or_null', 'credit_url' => 'str_or_null',
+    ];
+}
+
+/** Ne garde que les champs connus, convertis. */
+function clean_fields(array $fields): array
+{
+    $conv = photo_fields();
+    $out = [];
+    foreach ($fields as $k => $v) {
+        if (isset($conv[$k])) {
+            $out[$k] = $conv[$k]($v);
+        }
+    }
+    if (isset($out['credit_url']) && !preg_match('#^https?://#i', $out['credit_url'])) {
+        $out['credit_url'] = null;
+    }
+    return $out;
+}
+
 function photo_row(array $r): array
 {
     return [
@@ -90,6 +122,8 @@ function photo_row(array $r): array
         'event' => $r['event'],
         'people' => $r['people'] ? array_map('trim', explode(',', $r['people'])) : [],
         'story' => $r['story'],
+        'credit' => $r['credit'],
+        'creditUrl' => $r['credit_url'],
     ];
 }
 
@@ -102,9 +136,40 @@ function ids_in(array $ids): array
     return [$ids, implode(',', array_fill(0, count($ids), '?'))];
 }
 
+/** Albums avec nombre de photos et quelques photos de couverture. */
+function albums_info(?array $onlyIds = null): array
+{
+    $sql = 'SELECT a.id, a.name, a.description, a.public,
+        (SELECT COUNT(*) FROM album_photos ap WHERE ap.album_id = a.id) AS count FROM albums a';
+    $params = [];
+    if ($onlyIds !== null) {
+        if (!$onlyIds) {
+            return [];
+        }
+        $sql .= ' WHERE a.id IN (' . implode(',', array_fill(0, count($onlyIds), '?')) . ')';
+        $params = $onlyIds;
+    }
+    $rows = q($sql . ' ORDER BY a.public, a.name', $params)->fetchAll();
+    foreach ($rows as &$r) {
+        $r['id'] = (int)$r['id'];
+        $r['count'] = (int)$r['count'];
+        $r['public'] = (bool)$r['public'];
+        $r['covers'] = array_map('intval', q('SELECT photo_id FROM album_photos WHERE album_id = ?
+            ORDER BY photo_id LIMIT 3', [$r['id']])->fetchAll(PDO::FETCH_COLUMN));
+    }
+    return $rows;
+}
+
+function add_to_album(int $albumId, array $photoIds): void
+{
+    foreach ($photoIds as $id) {
+        q('INSERT OR IGNORE INTO album_photos (album_id, photo_id) VALUES (?, ?)', [$albumId, $id]);
+    }
+}
+
 $a = $_GET['a'] ?? '';
 $in = [];
-if (($_SERVER['CONTENT_TYPE'] ?? '') !== '' && str_starts_with($_SERVER['CONTENT_TYPE'], 'application/json')) {
+if (str_starts_with($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
     $in = json_decode(file_get_contents('php://input') ?: 'null', true) ?? [];
 }
 
@@ -150,31 +215,24 @@ try {
             session_destroy();
             out(['ok' => true]);
 
-        // ---------- Joueurs ----------
+        // ---------- Jeu (joueur avec lien secret, ou visiteur : albums publics) ----------
 
         case 'play':
-            $p = player_by_token($_GET['k'] ?? null);
-            if (!$p) {
+            $token = $_GET['k'] ?? '';
+            $p = player_by_token($token);
+            if ($token !== '' && !$p) {
                 fail('Lien invalide', 404);
             }
-            $albums = q('SELECT a.id, a.name, a.description,
-                    (SELECT COUNT(*) FROM album_photos ap WHERE ap.album_id = a.id) AS count
-                FROM albums a JOIN player_albums pa ON pa.album_id = a.id
-                WHERE pa.player_id = ? ORDER BY a.name', [$p['id']])->fetchAll();
-            foreach ($albums as &$al) {
-                $al['id'] = (int)$al['id'];
-                $al['count'] = (int)$al['count'];
-            }
-            out(['name' => $p['name'], 'albums' => $albums]);
+            out(['name' => $p['name'] ?? null, 'albums' => albums_info(visible_album_ids($p))]);
 
         case 'play_photos':
-            $p = player_by_token($_GET['k'] ?? null);
-            if (!$p) {
+            $token = $_GET['k'] ?? '';
+            $p = player_by_token($token);
+            if ($token !== '' && !$p) {
                 fail('Lien invalide', 404);
             }
-            $allowed = player_album_ids((int)$p['id']);
             $wanted = array_map('intval', explode(',', (string)($_GET['albums'] ?? '')));
-            $albums = array_values(array_intersect($wanted, $allowed));
+            $albums = array_values(array_intersect($wanted, visible_album_ids($p)));
             if (!$albums) {
                 out(['photos' => []]);
             }
@@ -186,18 +244,15 @@ try {
         // ---------- Administration : photos ----------
 
         case 'photos':
-            if (!is_admin()) {
-                fail('Connexion requise', 401);
-            }
+            require_admin(false);
             $rows = q('SELECT p.*, (SELECT GROUP_CONCAT(album_id) FROM album_photos ap WHERE ap.photo_id = p.id) AS albums
                 FROM photos p ORDER BY p.id DESC')->fetchAll();
-            $photos = array_map(function ($r) {
+            out(['photos' => array_map(function ($r) {
                 $p = photo_row($r);
                 $p['albums'] = $r['albums'] ? array_map('intval', explode(',', $r['albums'])) : [];
                 $p['name'] = $r['orig_name'];
                 return $p;
-            }, $rows);
-            out(['photos' => $photos]);
+            }, $rows)]);
 
         case 'upload':
             require_admin();
@@ -209,7 +264,7 @@ try {
                 $existing = q('SELECT id FROM photos WHERE orig_hash = ?', [$hash])->fetchColumn();
                 if ($existing !== false) {
                     if ($albumId) {
-                        q('INSERT OR IGNORE INTO album_photos (album_id, photo_id) VALUES (?, ?)', [$albumId, $existing]);
+                        add_to_album($albumId, [(int)$existing]);
                     }
                     out(['id' => (int)$existing, 'duplicate' => true]);
                 }
@@ -230,47 +285,29 @@ try {
                 || !move_uploaded_file($_FILES['thumb']['tmp_name'], photo_path($file, true))) {
                 fail('Impossible d\'enregistrer le fichier', 500);
             }
-            q('INSERT INTO photos (file, width, height, year, month, day, lat, lon, orig_name, orig_hash)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
-                $file, $info[0], $info[1],
-                int_or_null($meta['year'] ?? null), int_or_null($meta['month'] ?? null), int_or_null($meta['day'] ?? null),
-                float_or_null($meta['lat'] ?? null), float_or_null($meta['lon'] ?? null),
-                str_or_null($meta['name'] ?? null), $hash,
-            ]);
+            $fields = clean_fields($meta) + [
+                'file' => $file, 'width' => $info[0], 'height' => $info[1],
+                'orig_name' => str_or_null($meta['name'] ?? null), 'orig_hash' => $hash,
+            ];
+            q('INSERT INTO photos (' . implode(', ', array_keys($fields)) . ') VALUES ('
+                . implode(', ', array_fill(0, count($fields), '?')) . ')', array_values($fields));
             $id = (int)db()->lastInsertId();
             if ($albumId) {
-                q('INSERT OR IGNORE INTO album_photos (album_id, photo_id) VALUES (?, ?)', [$albumId, $id]);
+                add_to_album($albumId, [$id]);
             }
             out(['id' => $id]);
 
         case 'update':
             require_admin();
             [$ids, $ph] = ids_in($in['ids'] ?? []);
-            $fields = $in['fields'] ?? [];
-            $conv = [
-                'year' => 'int_or_null', 'month' => 'int_or_null', 'day' => 'int_or_null',
-                'lat' => 'float_or_null', 'lon' => 'float_or_null',
-                'country' => 'str_or_null', 'city' => 'str_or_null', 'place' => 'str_or_null',
-                'event' => 'str_or_null', 'story' => 'str_or_null',
-                'people' => 'clean_people',
-                'approx' => fn($v) => $v ? 1 : 0,
-            ];
-            $sets = [];
-            $params = [];
-            foreach ($fields as $k => $v) {
-                if (isset($conv[$k])) {
-                    $sets[] = "$k = ?";
-                    $params[] = $conv[$k]($v);
-                }
-            }
+            $fields = clean_fields($in['fields'] ?? []);
             db()->beginTransaction();
-            if ($sets) {
-                q('UPDATE photos SET ' . implode(', ', $sets) . " WHERE id IN ($ph)", array_merge($params, $ids));
+            if ($fields) {
+                $sets = implode(', ', array_map(fn($k) => "$k = ?", array_keys($fields)));
+                q("UPDATE photos SET $sets WHERE id IN ($ph)", array_merge(array_values($fields), $ids));
             }
             foreach (($in['addAlbums'] ?? []) as $al) {
-                foreach ($ids as $id) {
-                    q('INSERT OR IGNORE INTO album_photos (album_id, photo_id) VALUES (?, ?)', [(int)$al, $id]);
-                }
+                add_to_album((int)$al, $ids);
             }
             foreach (($in['removeAlbums'] ?? []) as $al) {
                 q("DELETE FROM album_photos WHERE album_id = ? AND photo_id IN ($ph)", array_merge([(int)$al], $ids));
@@ -295,31 +332,30 @@ try {
         // ---------- Administration : albums ----------
 
         case 'albums':
-            if (!is_admin()) {
-                fail('Connexion requise', 401);
-            }
-            $rows = q('SELECT a.id, a.name, a.description,
-                (SELECT COUNT(*) FROM album_photos ap WHERE ap.album_id = a.id) AS count
-                FROM albums a ORDER BY a.name')->fetchAll();
-            foreach ($rows as &$r) {
-                $r['id'] = (int)$r['id'];
-                $r['count'] = (int)$r['count'];
-            }
-            out(['albums' => $rows]);
+            require_admin(false);
+            out(['albums' => albums_info()]);
 
         case 'album_save':
             require_admin();
+            $id = (int)($in['id'] ?? 0);
             $name = str_or_null($in['name'] ?? null);
-            if ($name === null) {
+            if (!$id && $name === null) {
                 fail('Nom manquant');
             }
-            $desc = str_or_null($in['description'] ?? null);
-            if (!empty($in['id'])) {
-                q('UPDATE albums SET name = ?, description = ? WHERE id = ?', [$name, $desc, (int)$in['id']]);
-                out(['id' => (int)$in['id']]);
+            if (!$id) {
+                q('INSERT INTO albums (name) VALUES (?)', [$name]);
+                $id = (int)db()->lastInsertId();
             }
-            q('INSERT INTO albums (name, description) VALUES (?, ?)', [$name, $desc]);
-            out(['id' => (int)db()->lastInsertId()]);
+            if ($name !== null) {
+                q('UPDATE albums SET name = ? WHERE id = ?', [$name, $id]);
+            }
+            if (array_key_exists('description', $in)) {
+                q('UPDATE albums SET description = ? WHERE id = ?', [str_or_null($in['description']), $id]);
+            }
+            if (array_key_exists('public', $in)) {
+                q('UPDATE albums SET public = ? WHERE id = ?', [$in['public'] ? 1 : 0, $id]);
+            }
+            out(['id' => $id]);
 
         case 'album_delete':
             require_admin();
@@ -334,9 +370,7 @@ try {
         // ---------- Administration : joueurs ----------
 
         case 'players':
-            if (!is_admin()) {
-                fail('Connexion requise', 401);
-            }
+            require_admin(false);
             $rows = q('SELECT p.id, p.name, p.token,
                 (SELECT GROUP_CONCAT(album_id) FROM player_albums pa WHERE pa.player_id = p.id) AS albums
                 FROM players p ORDER BY p.name')->fetchAll();
@@ -350,17 +384,15 @@ try {
             require_admin();
             $name = str_or_null($in['name'] ?? null);
             $id = (int)($in['id'] ?? 0);
+            if (!$id && $name === null) {
+                fail('Nom manquant');
+            }
             db()->beginTransaction();
-            if ($id) {
-                if ($name !== null) {
-                    q('UPDATE players SET name = ? WHERE id = ?', [$name, $id]);
-                }
-            } else {
-                if ($name === null) {
-                    fail('Nom manquant');
-                }
+            if (!$id) {
                 q('INSERT INTO players (name, token) VALUES (?, ?)', [$name, new_token()]);
                 $id = (int)db()->lastInsertId();
+            } elseif ($name !== null) {
+                q('UPDATE players SET name = ? WHERE id = ?', [$name, $id]);
             }
             if (isset($in['albums']) && is_array($in['albums'])) {
                 q('DELETE FROM player_albums WHERE player_id = ?', [$id]);
@@ -387,8 +419,6 @@ try {
             fail('Action inconnue', 404);
     }
 } catch (Throwable $e) {
-    if (db()->inTransaction()) {
-        db()->rollBack();
-    }
-    fail('Erreur serveur : ' . $e->getMessage(), 500);
+    error_log('photoquiz: ' . $e);
+    fail('Erreur serveur', 500);
 }

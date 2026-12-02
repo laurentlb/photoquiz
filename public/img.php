@@ -1,5 +1,6 @@
 <?php
 // Sert une photo après vérification des droits : img.php?id=12[&t=1][&k=TOKEN]
+// Accès : administrateur, photo d'un album public, ou d'un album attribué au joueur.
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
 
@@ -7,15 +8,7 @@ $id = (int)($_GET['id'] ?? 0);
 $thumb = !empty($_GET['t']);
 
 $row = q('SELECT file FROM photos WHERE id = ?', [$id])->fetch();
-$ok = false;
-if ($row) {
-    if (is_admin()) {
-        $ok = true;
-    } elseif ($p = player_by_token($_GET['k'] ?? null)) {
-        $ok = (bool)q('SELECT 1 FROM album_photos ap JOIN player_albums pa ON pa.album_id = ap.album_id
-            WHERE ap.photo_id = ? AND pa.player_id = ?', [$id, $p['id']])->fetchColumn();
-    }
-}
+$ok = $row && (is_admin() || can_see_photo($id, player_by_token($_GET['k'] ?? null)));
 $path = $ok ? photo_path($row['file'], $thumb) : '';
 if (!$ok || !is_file($path)) {
     http_response_code(404);

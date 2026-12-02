@@ -4,7 +4,7 @@
   "description": "Quiz de mémoire à partir de ses propres photos",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test \"tests/**/*.test.mjs\"",
     "serve": "node tests/serve.mjs"
   },
   "engines": {
