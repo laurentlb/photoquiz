@@ -134,7 +134,7 @@ body.play { font-size: 19px; }
 }
 
 .question { display: flex; gap: 24px; padding: 16px; align-items: flex-start; }
-.photo-wrap { flex: 1.6; min-width: 0; display: flex; justify-content: center; }
+.photo-wrap { flex: 1.6; min-width: 0; display: flex; justify-content: center; position: sticky; top: 56px; }
 .photo { max-width: 100%; max-height: calc(100vh - 90px); border-radius: 6px; cursor: zoom-in; display: block; }
 .answer-zone { flex: 1; min-width: 300px; max-width: 520px; }
 .answer-zone h2 { margin-top: 0; font-size: 1.5em; }
@@ -192,6 +192,7 @@ input[type=range] { padding: 0; border: 0; accent-color: var(--accent); height: 
 
 @media (max-width: 800px) {
   .question { flex-direction: column; padding: 8px; }
+  .photo-wrap { position: static; width: 100%; }
   .answer-zone { min-width: 0; max-width: none; width: 100%; }
   .photo { max-height: 60vh; }
 }
