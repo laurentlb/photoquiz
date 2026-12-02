@@ -1,0 +1,466 @@
+{
+  "album": "Capitales d'Europe",
+  "description": "Un album de démonstration : reconnaîtrez-vous ces capitales ? Photos Wikimedia Commons.",
+  "photos": [
+    {
+      "file": "images/amsterdam.jpg",
+      "city": "Amsterdam",
+      "country": "Pays-Bas",
+      "lat": 52.36666666666667,
+      "lon": 4.883333333333333,
+      "credit": "Photo : Basile Morin, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg",
+      "source_file": "Colorful canal houses at golden hour in Damrak avenue Amsterdam the Netherlands.jpg"
+    },
+    {
+      "file": "images/andorre-la-vieille.jpg",
+      "city": "Andorre-la-Vieille",
+      "country": "Andorre",
+      "lat": 42.507222222222225,
+      "lon": 1.5222222222222221,
+      "credit": "Photo : Tiia Monto, CC BY-SA 3.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Andorra_la_Vella_-_view2.jpg",
+      "source_file": "Andorra la Vella - view2.jpg"
+    },
+    {
+      "file": "images/athènes.jpg",
+      "city": "Athènes",
+      "country": "Grèce",
+      "lat": 37.98416666666667,
+      "lon": 23.728055555555557,
+      "credit": "Photo : Thomas Wolf, www.foto-tw.de, CC BY-SA 3.0 de, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Akropolis_2015.jpg",
+      "source_file": "Akropolis 2015.jpg"
+    },
+    {
+      "file": "images/belgrade.jpg",
+      "city": "Belgrade",
+      "country": "Serbie",
+      "lat": 44.81777777777778,
+      "lon": 20.456944444444446,
+      "credit": "Photo : Petar Milošević, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Temple_of_Saint_Sava_(Crkva_Svetog_Save,_Beograd).jpg",
+      "source_file": "Temple of Saint Sava (Crkva Svetog Save, Beograd).jpg"
+    },
+    {
+      "file": "images/berlin.jpg",
+      "city": "Berlin",
+      "country": "Allemagne",
+      "lat": 52.516666666667,
+      "lon": 13.383333333333,
+      "credit": "Photo : Thomas Wolf, www.foto-tw.de, CC BY-SA 3.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Cityscape_Berlin.jpg",
+      "source_file": "Cityscape Berlin.jpg"
+    },
+    {
+      "file": "images/berne.jpg",
+      "city": "Berne",
+      "country": "Suisse",
+      "lat": 46.94798,
+      "lon": 7.44743,
+      "credit": "Photo : August Geyler, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Altstadt_Bern_(S%C3%BCdostseite).jpg",
+      "source_file": "Altstadt Bern (Südostseite).jpg"
+    },
+    {
+      "file": "images/bratislava.jpg",
+      "city": "Bratislava",
+      "country": "Slovaquie",
+      "lat": 48.1516988,
+      "lon": 17.1093063,
+      "credit": "Photo : Rob Hurson from Kentstown, Ireland, CC BY-SA 2.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Hlavn%C3%A9_Namestie_(35096533142).jpg",
+      "source_file": "Hlavné Namestie (35096533142).jpg"
+    },
+    {
+      "file": "images/bruxelles.jpg",
+      "city": "Bruxelles",
+      "country": "Belgique",
+      "lat": 50.846666666667,
+      "lon": 4.3525,
+      "credit": "Photo : Ank kumar, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Brussels_(_Ank_Kumar,_Infosys_Limited_)_10.jpg",
+      "source_file": "Brussels ( Ank Kumar, Infosys Limited ) 10.jpg"
+    },
+    {
+      "file": "images/bucarest.jpg",
+      "city": "Bucarest",
+      "country": "Roumanie",
+      "lat": 44.41336111111111,
+      "lon": 26.09777777777778,
+      "credit": "Photo : seisdeagosto, CC BY-SA 2.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Bucharest-Skyline-01.jpg",
+      "source_file": "Bucharest-Skyline-01.jpg"
+    },
+    {
+      "file": "images/budapest.jpg",
+      "city": "Budapest",
+      "country": "Hongrie",
+      "lat": 47.498333333333,
+      "lon": 19.040833333333,
+      "credit": "Photo : Thomas Depenbusch (Depi) from Cologne, Germany, CC BY 2.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Budapest,_Hungary_(explored)_(14995308504).jpg",
+      "source_file": "Budapest, Hungary (explored) (14995308504).jpg"
+    },
+    {
+      "file": "images/chișinău.jpg",
+      "city": "Chișinău",
+      "country": "Moldavie",
+      "lat": 47.022777777777776,
+      "lon": 28.835277777777776,
+      "credit": "Photo : Photobank MD from Chisinau, Moldova, CC0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Arch_of_Triumph,_Chisinau,_Republic_of_Moldova_(51160304626_cropped).jpg",
+      "source_file": "Arch of Triumph, Chisinau, Republic of Moldova (51160304626 cropped).jpg"
+    },
+    {
+      "file": "images/copenhague.jpg",
+      "city": "Copenhague",
+      "country": "Danemark",
+      "lat": 55.676111111111,
+      "lon": 12.568888888889,
+      "credit": "Photo : Pudelek, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Copenhagen_-_view_from_Christiansborg_castle.jpg",
+      "source_file": "Copenhagen - view from Christiansborg castle.jpg"
+    },
+    {
+      "file": "images/dublin.jpg",
+      "city": "Dublin",
+      "country": "Irlande",
+      "lat": 53.34972222222222,
+      "lon": -6.260277777777778,
+      "credit": "Photo : 瑞丽江的河水, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Dublin_-_aerial_-_2025-07-07_01.jpg",
+      "source_file": "Dublin - aerial - 2025-07-07 01.jpg"
+    },
+    {
+      "file": "images/helsinki.jpg",
+      "city": "Helsinki",
+      "country": "Finlande",
+      "lat": 60.170833333333334,
+      "lon": 24.9375,
+      "credit": "Photo : Old Pionear, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Helsinki_Lutheran_Cathedral_(panoraaman%C3%A4k%C3%B6ala)-2_(s%C3%A4%C3%A4t%C3%B6).jpg",
+      "source_file": "Helsinki Lutheran Cathedral (panoraamanäköala)-2 (säätö).jpg"
+    },
+    {
+      "file": "images/kiev.jpg",
+      "city": "Kiev",
+      "country": "Ukraine",
+      "lat": 50.45,
+      "lon": 30.523611111111,
+      "credit": "Photo : Francisco Anzola, CC BY 3.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Kyiv_(234807751).jpeg",
+      "source_file": "Kyiv (234807751).jpeg"
+    },
+    {
+      "file": "images/la-valette.jpg",
+      "city": "La Valette",
+      "country": "Malte",
+      "lat": 35.897777777778,
+      "lon": 14.5125,
+      "credit": "Photo : Bengt Nyman, CC BY 3.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Malta,_2010_-_panoramio_-_Bengt_Nyman_(23).jpg",
+      "source_file": "Malta, 2010 - panoramio - Bengt Nyman (23).jpg"
+    },
+    {
+      "file": "images/lisbonne.jpg",
+      "city": "Lisbonne",
+      "country": "Portugal",
+      "lat": 38.708042,
+      "lon": -9.139016,
+      "credit": "Photo : Jakub Hałun, CC BY 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Lisbon_Alfama_Sao_Vicente_Pantheon_from_Sao_Jorge_Castle,_20250604_1714_9406.jpg",
+      "source_file": "Lisbon Alfama Sao Vicente Pantheon from Sao Jorge Castle, 20250604 1714 9406.jpg"
+    },
+    {
+      "file": "images/ljubljana.jpg",
+      "city": "Ljubljana",
+      "country": "Slovénie",
+      "lat": 46.05138888888889,
+      "lon": 14.50611111111111,
+      "credit": "Photo : Sieglinde Hankele, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:2021-07-28_Ljubljana-0881.jpg",
+      "source_file": "2021-07-28 Ljubljana-0881.jpg"
+    },
+    {
+      "file": "images/londres.jpg",
+      "city": "Londres",
+      "country": "Royaume-Uni",
+      "lat": 51.507222222222,
+      "lon": -0.1275,
+      "credit": "Photo : Ilya Grigorik, CC BY-SA 3.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:London_Skyline_(125508655).jpeg",
+      "source_file": "London Skyline (125508655).jpeg"
+    },
+    {
+      "file": "images/luxembourg.jpg",
+      "city": "Luxembourg",
+      "country": "Luxembourg",
+      "lat": 49.61138888888889,
+      "lon": 6.13,
+      "credit": "Photo : Streppel, CC BY-SA 3.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Luxemburg.jpg",
+      "source_file": "Luxemburg.jpg"
+    },
+    {
+      "file": "images/madrid.jpg",
+      "city": "Madrid",
+      "country": "Espagne",
+      "lat": 40.41694444444445,
+      "lon": -3.703333333333333,
+      "credit": "Photo : Dmitry Dzhus from London, CC BY 2.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Madrid_(38624991251).jpg",
+      "source_file": "Madrid (38624991251).jpg"
+    },
+    {
+      "file": "images/minsk.jpg",
+      "city": "Minsk",
+      "country": "Biélorussie",
+      "lat": 53.902246,
+      "lon": 27.561837,
+      "credit": "Photo : Zedlik, CC BY-SA 3.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D1%96%D0%BD%D1%81%D0%BA._%D0%A1%D0%BA%D0%B2%D0%B5%D1%80_%D0%BF%D0%B0_%D0%BF%D0%BB%D0%BE%D1%88%D1%87%D1%8B_%D0%9D%D0%B5%D0%B7%D0%B0%D0%BB%D0%B5%D0%B6%D0%BD%D0%B0%D1%81%D1%86%D1%96.jpg",
+      "source_file": "Мінск. Сквер па плошчы Незалежнасці.jpg"
+    },
+    {
+      "file": "images/monaco.jpg",
+      "city": "Monaco",
+      "country": "Monaco",
+      "lat": 43.73111111111111,
+      "lon": 7.42,
+      "credit": "Photo : Tobi 87, CC BY-SA 3.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Panorama_von_Monaco-La_Turbie.jpg",
+      "source_file": "Panorama von Monaco-La Turbie.jpg"
+    },
+    {
+      "file": "images/moscou.jpg",
+      "city": "Moscou",
+      "country": "Russie",
+      "lat": 55.75055555555556,
+      "lon": 37.6175,
+      "credit": "Photo : U.S. Department of State, Public domain, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg",
+      "source_file": "Saint Basil's Cathedral and the Red Square.jpg"
+    },
+    {
+      "file": "images/nicosie.jpg",
+      "city": "Nicosie",
+      "country": "Chypre",
+      "lat": 35.1725,
+      "lon": 33.365,
+      "credit": "Photo : A.Savin, FAL, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Nicosia_01-2017_img23_View_from_Shacolas_Tower.jpg",
+      "source_file": "Nicosia 01-2017 img23 View from Shacolas Tower.jpg"
+    },
+    {
+      "file": "images/oslo.jpg",
+      "city": "Oslo",
+      "country": "Norvège",
+      "lat": 59.913333333333334,
+      "lon": 10.738888888888889,
+      "credit": "Photo : Sean Hayford O'Leary, CC BY 2.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:View_from_siloen.jpg",
+      "source_file": "View from siloen.jpg"
+    },
+    {
+      "file": "images/paris.jpg",
+      "city": "Paris",
+      "country": "France",
+      "lat": 48.85666666666667,
+      "lon": 2.352222222222222,
+      "credit": "Photo : Yann Caradec from Paris, France, CC BY-SA 2.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao%C3%BBt_2014_(2).jpg",
+      "source_file": "La Tour Eiffel vue de la Tour Saint-Jacques, Paris août 2014 (2).jpg"
+    },
+    {
+      "file": "images/podgorica.jpg",
+      "city": "Podgorica",
+      "country": "Monténégro",
+      "lat": 42.44138888888889,
+      "lon": 19.262777777777778,
+      "credit": "Photo : Milos58, CC BY-SA 3.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Titograd.jpg",
+      "source_file": "Titograd.jpg"
+    },
+    {
+      "file": "images/prague.jpg",
+      "city": "Prague",
+      "country": "Tchéquie",
+      "lat": 50.0875,
+      "lon": 14.421388888888888,
+      "credit": "Photo : Deror_avi, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Pet%C5%99%C3%ADn_Tower_View_IMG_3020.JPG",
+      "source_file": "Petřín Tower View IMG 3020.JPG"
+    },
+    {
+      "file": "images/pristina.jpg",
+      "city": "Pristina",
+      "country": "Kosovo",
+      "lat": 42.666666666667,
+      "lon": 21.166666666667,
+      "credit": "Photo : Arben Llapashtica, CC BY-SA 3.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:PRISHTINA_2013_(13).jpg",
+      "source_file": "PRISHTINA 2013 (13).jpg"
+    },
+    {
+      "file": "images/reykjavik.jpg",
+      "city": "Reykjavik",
+      "country": "Islande",
+      "lat": 64.1475,
+      "lon": -21.935,
+      "credit": "Photo : Hedwig Storch, CC BY-SA 3.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Reykjav%C3%ADk_5545_(cropped).JPG",
+      "source_file": "Reykjavík 5545 (cropped).JPG"
+    },
+    {
+      "file": "images/riga.jpg",
+      "city": "Riga",
+      "country": "Lettonie",
+      "lat": 56.9475,
+      "lon": 24.106944444444,
+      "credit": "Photo : Diego Delso, CC BY-SA 3.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Vistas_desde_la_iglesia_de_San_Pedro,_Riga,_Letonia,_2012-08-07,_DD_12.JPG",
+      "source_file": "Vistas desde la iglesia de San Pedro, Riga, Letonia, 2012-08-07, DD 12.JPG"
+    },
+    {
+      "file": "images/rome.jpg",
+      "city": "Rome",
+      "country": "Italie",
+      "lat": 41.893055555556,
+      "lon": 12.482777777778,
+      "credit": "Photo : Bert Kaufmann from Roermond, Netherlands, CC BY-SA 2.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Rome_Skyline_(8012016319).jpg",
+      "source_file": "Rome Skyline (8012016319).jpg"
+    },
+    {
+      "file": "images/saint-marin.jpg",
+      "city": "Saint-Marin",
+      "country": "Saint-Marin",
+      "lat": 43.932011111111,
+      "lon": 12.44845,
+      "credit": "Photo : Commonists, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Titano_-_San_Marino.jpg",
+      "source_file": "View of Mount Titano - San Marino.jpg"
+    },
+    {
+      "file": "images/sarajevo.jpg",
+      "city": "Sarajevo",
+      "country": "Bosnie-Herzégovine",
+      "lat": 43.85638888888889,
+      "lon": 18.413055555555555,
+      "credit": "Photo : Julian Nyča, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Sarajevo_City_Panorama.JPG",
+      "source_file": "Sarajevo City Panorama.JPG"
+    },
+    {
+      "file": "images/skopje.jpg",
+      "city": "Skopje",
+      "country": "Macédoine du Nord",
+      "lat": 41.99611111111111,
+      "lon": 21.431666666666665,
+      "credit": "Photo : kallerna, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Stone_Bridge_Skopje_4.jpg",
+      "source_file": "Stone Bridge Skopje 4.jpg"
+    },
+    {
+      "file": "images/sofia.jpg",
+      "city": "Sofia",
+      "country": "Bulgarie",
+      "lat": 42.697886,
+      "lon": 23.321726,
+      "credit": "Photo : Deensel, CC BY 2.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Panoramic_view_over_central_Sofia_and_the_Vitosha_Mountain_2017-10-08.jpg",
+      "source_file": "Panoramic view over central Sofia and the Vitosha Mountain 2017-10-08.jpg"
+    },
+    {
+      "file": "images/stockholm.jpg",
+      "city": "Stockholm",
+      "country": "Suède",
+      "lat": 59.329444444444,
+      "lon": 18.068611111111,
+      "credit": "Photo : JZ, CC BY-SA 3.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Stockholm_gamlastan_etc.jpg",
+      "source_file": "Stockholm gamlastan etc.jpg"
+    },
+    {
+      "file": "images/tallinn.jpg",
+      "city": "Tallinn",
+      "country": "Estonie",
+      "lat": 59.437222222222,
+      "lon": 24.745,
+      "credit": "Photo : Hiiumaamudeliklubi, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Tallinna_vanalinn_2015.jpg",
+      "source_file": "Tallinna vanalinn 2015.jpg"
+    },
+    {
+      "file": "images/tirana.jpg",
+      "city": "Tirana",
+      "country": "Albanie",
+      "lat": 41.32833333333333,
+      "lon": 19.818055555555556,
+      "credit": "Photo : Pudelek, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Tirana_-_Skanderbeg_Square_(Sheshi_Sk%C3%ABnderbej)_-_by_Pudelek.jpg",
+      "source_file": "Tirana - Skanderbeg Square (Sheshi Skënderbej) - by Pudelek.jpg"
+    },
+    {
+      "file": "images/vaduz.jpg",
+      "city": "Vaduz",
+      "country": "Liechtenstein",
+      "lat": 47.14055555555556,
+      "lon": 9.522222222222222,
+      "credit": "Photo : Lucas Kendall, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:View_of_Vaduz.jpg",
+      "source_file": "View of Vaduz.jpg"
+    },
+    {
+      "file": "images/varsovie.jpg",
+      "city": "Varsovie",
+      "country": "Pologne",
+      "lat": 52.23,
+      "lon": 21.011111111111113,
+      "credit": "Photo : Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Castle_Square_(22346p).jpg",
+      "source_file": "Castle Square (22346p).jpg"
+    },
+    {
+      "file": "images/vatican.jpg",
+      "city": "Vatican",
+      "country": "Vatican",
+      "lat": 41.904,
+      "lon": 12.453,
+      "credit": "Photo : Jean-Pol GRANDMONT, CC BY-SA 3.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:0_Basilique_Saint-Pierre_-_Rome_(1).JPG",
+      "source_file": "0 Basilique Saint-Pierre - Rome (1).JPG"
+    },
+    {
+      "file": "images/vienne.jpg",
+      "city": "Vienne",
+      "country": "Autriche",
+      "lat": 48.208333333333336,
+      "lon": 16.3725,
+      "credit": "Photo : C.Stadler/Bwag, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Wien_-_Stephansdom_(1).JPG",
+      "source_file": "Wien - Stephansdom (1).JPG"
+    },
+    {
+      "file": "images/vilnius.jpg",
+      "city": "Vilnius",
+      "country": "Lituanie",
+      "lat": 54.687222222222225,
+      "lon": 25.28,
+      "credit": "Photo : BigHead, CC BY-SA 4.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Gedimino_pilis_by_Augustas_Didzgalvis.jpg",
+      "source_file": "Gedimino pilis by Augustas Didzgalvis.jpg"
+    },
+    {
+      "file": "images/zagreb.jpg",
+      "city": "Zagreb",
+      "country": "Croatie",
+      "lat": 45.81305555555556,
+      "lon": 15.977222222222222,
+      "credit": "Photo : Nick Savchenko from Kiev, Ukraine, CC BY-SA 2.0, via Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Zagreb_(29255640143).jpg",
+      "source_file": "Zagreb (29255640143).jpg"
+    }
+  ]
+}

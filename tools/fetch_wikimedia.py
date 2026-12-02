@@ -132,7 +132,7 @@ def download(url, dest):
         except urllib.error.HTTPError as e:
             if e.code != 429 or attempt == 4:
                 raise
-            wait = int(e.headers.get("Retry-After") or 0) or 5 * 2 ** attempt
+            wait = min(120, int(e.headers.get("Retry-After") or 0) or 5 * 2 ** attempt)
             print(f"  trop de requêtes, pause de {wait} s", file=sys.stderr)
             time.sleep(wait)
     if not data.startswith(b"\xff\xd8"):
