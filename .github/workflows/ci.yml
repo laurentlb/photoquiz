@@ -1,0 +1,62 @@
+name: Tests et déploiement
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# Un seul déploiement à la fois ; un nouveau push n'interrompt pas un envoi en cours.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          extensions: pdo_sqlite
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Vérification de la syntaxe PHP
+        run: for f in public/*.php; do php -l "$f"; done
+      - name: Tests
+        run: npm test
+
+  # Envoie public/ sur le serveur par FTP, seulement pour main et si les tests passent.
+  # Secrets à définir dans l'environnement « production » du dépôt (voir README).
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérification de la configuration
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "::error::Secret FTP_SERVER absent : déploiement impossible (voir README, section Déploiement)."
+            exit 1
+          fi
+      - name: Envoi FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_DIR }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./public/
+          # Ne jamais toucher aux données ni à la configuration du serveur.
+          exclude: |
+            data/**
+            config.php

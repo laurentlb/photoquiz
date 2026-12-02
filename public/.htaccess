@@ -1,7 +1,8 @@
 Options -Indexes
 DirectoryIndex index.html
 
-<FilesMatch "^(config|lib)\.php$|\.(sqlite|md)$">
+# Fichiers internes : configuration, bibliothèque, base, état du déploiement FTP.
+<FilesMatch "^(config|lib)\.php$|\.(sqlite|md)$|^\.ftp-deploy-sync-state\.json$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

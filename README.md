@@ -47,6 +47,23 @@ Sauvegarde : il suffit de copier le dossier `data/`. Le schéma de la base est m
 
 Si les gros envois échouent, vérifier `upload_max_filesize` / `post_max_size` (une photo réduite fait ~0,5–1 Mo).
 
+## Déploiement automatique (GitHub Actions)
+
+À chaque push sur `main`, GitHub lance les tests puis, s'ils passent, envoie le contenu de `public/` sur le serveur par FTP (`.github/workflows/ci.yml`). Seuls les fichiers modifiés sont envoyés ; `data/` et `config.php` ne sont jamais touchés.
+
+Configuration, une seule fois, dans le dépôt GitHub : *Settings → Environments → New environment* « production », puis dans cet environnement :
+
+| Secret | Exemple |
+|---|---|
+| `FTP_SERVER` | `ftp.mon-hebergeur.fr` |
+| `FTP_USERNAME` | identifiant FTP |
+| `FTP_PASSWORD` | mot de passe FTP |
+| `FTP_DIR` | dossier du site sur le serveur, terminé par `/`, ex. `www/photoquiz/` |
+
+Le protocole par défaut est FTPS (FTP chiffré). Si l'hébergeur ne le propose pas, ajouter la *variable* `FTP_PROTOCOL` = `ftp`. Les secrets ne sont jamais visibles, même si le dépôt est public. Un déploiement peut aussi être relancé à la main (*Actions → Tests et déploiement → Run workflow*).
+
+Premier déploiement sur un dossier qui contient déjà le site : l'outil renvoie tous les fichiers une fois, puis garde la liste de ce qu'il a envoyé dans `.ftp-deploy-sync-state.json` (protégé par `.htaccess`).
+
 ## Album d'exemple : capitales d'Europe
 
 46 capitales, photos Wikimedia Commons (auteur et licence affichés dans le jeu).
@@ -68,7 +85,7 @@ npm test          # tests (logique du jeu + API PHP sur une base jetable)
 npm run serve     # serveur local http://127.0.0.1:8123, données dans .local-data/
 ```
 
-Il faut Node ≥ 20 et PHP ≥ 8.0 (variable `PHP` si `php` n'est pas dans le PATH). Les tests tournent aussi sur GitHub Actions.
+Il faut Node ≥ 20 et PHP ≥ 8.0 (variable `PHP` si `php` n'est pas dans le PATH). Les tests tournent aussi sur GitHub Actions, avant chaque déploiement.
 
 ### Organisation
 
