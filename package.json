@@ -1,0 +1,13 @@
+{
+  "name": "photoquiz",
+  "private": true,
+  "description": "Quiz de mémoire à partir de ses propres photos",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "node tests/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

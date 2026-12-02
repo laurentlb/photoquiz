@@ -1,2 +1,5 @@
-data/
-config.php
+public/data/
+public/config.php
+node_modules/
+__pycache__/
+/examples/*/images/
