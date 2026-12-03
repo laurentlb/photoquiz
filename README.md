@@ -49,21 +49,22 @@ Si les gros envois échouent, vérifier `upload_max_filesize` / `post_max_size` 
 
 ## Déploiement automatique (GitHub Actions)
 
-À chaque push sur `main`, GitHub lance les tests puis, s'ils passent, envoie le contenu de `public/` sur le serveur par FTP (`.github/workflows/ci.yml`). Seuls les fichiers modifiés sont envoyés ; `data/` et `config.php` ne sont jamais touchés.
+À chaque push sur `main`, GitHub lance les tests puis, s'ils passent, envoie le contenu de `public/` sur le serveur, en SFTP par défaut, avec `lftp` (`.github/workflows/ci.yml`). Rien n'est jamais supprimé sur le serveur, et `data/` et `config.php` ne sont jamais touchés.
 
 Configuration, une seule fois, dans le dépôt GitHub : *Settings → Environments → New environment* « FTP deployment », puis dans cet environnement :
 
 | Nom | Type | Exemple |
 |---|---|---|
-| `FTP_PASSWORD` | **secret** (obligatoire) | mot de passe FTP |
+| `FTP_PASSWORD` | **secret** (obligatoire) | mot de passe SFTP/FTP |
 | `FTP_SERVER` | variable ou secret | `ftp.mon-hebergeur.fr` |
-| `FTP_USERNAME` | variable ou secret | identifiant FTP |
+| `FTP_USERNAME` | variable ou secret | identifiant |
 | `FTP_DIR` | variable ou secret | dossier du site sur le serveur, ex. `www/photoquiz/` |
-| `FTP_PROTOCOL` | variable (facultative) | `ftps` par défaut (FTP chiffré) ; `ftp` si l'hébergeur ne propose pas FTPS |
+| `FTP_PROTOCOL` | variable (facultative) | `sftp` par défaut ; sinon `ftps` (FTP chiffré) ou `ftp` |
+| `FTP_PORT` | variable (facultative) | si le serveur n'utilise pas le port habituel (22 en SFTP) |
 
 Un secret n'est plus jamais lisible une fois enregistré (même par vous) et est masqué dans les journaux ; une variable reste visible dans les réglages, ce qui est pratique pour les valeurs non sensibles. Ni l'un ni l'autre n'est visible du public, même si le dépôt est public. Si la configuration est incomplète, le déploiement est ignoré avec un avertissement qui dit ce qui manque. Un déploiement peut aussi être relancé à la main (*Actions → Tests et déploiement → Run workflow*).
 
-Premier déploiement sur un dossier qui contient déjà le site : l'outil renvoie tous les fichiers une fois, puis garde la liste de ce qu'il a envoyé dans `.ftp-deploy-sync-state.json` (protégé par `.htaccess`).
+En SFTP, la clé du serveur est acceptée sans vérification à chaque envoi. Un fichier supprimé du dépôt reste sur le serveur : l'effacer à la main si besoin.
 
 ## Album d'exemple : capitales d'Europe
 
