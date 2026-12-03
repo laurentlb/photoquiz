@@ -31,12 +31,14 @@ jobs:
         run: |
           set -o pipefail
           npm test 2>&1 | tee test-output.txt
-      # En cas d'échec, la sortie des tests est recopiée dans le résumé de l'exécution
-      # (lisible sans être connecté à GitHub, contrairement aux journaux).
-      - name: Résumé des tests
+      # En cas d'échec, la fin de la sortie des tests devient une annotation de l'exécution
+      # (visible sans être connecté à GitHub, contrairement aux journaux).
+      - name: Annotation des échecs
         if: failure()
         run: |
-          { echo '```'; tail -c 60000 test-output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          msg=$(grep -v '^ *$' test-output.txt | tail -c 6000 | sed -e 's/%/%25/g' | sed -e ':a;N;$!ba;s/
+/%0A/g')
+          echo "::error title=Tests::$msg"
 
   # Envoie public/ sur le serveur par FTP, seulement pour main et si les tests passent.
   # Configuration dans l'environnement « production » du dépôt (voir README) :
