@@ -53,14 +53,15 @@ Si les gros envois échouent, vérifier `upload_max_filesize` / `post_max_size` 
 
 Configuration, une seule fois, dans le dépôt GitHub : *Settings → Environments → New environment* « production », puis dans cet environnement :
 
-| Secret | Exemple |
-|---|---|
-| `FTP_SERVER` | `ftp.mon-hebergeur.fr` |
-| `FTP_USERNAME` | identifiant FTP |
-| `FTP_PASSWORD` | mot de passe FTP |
-| `FTP_DIR` | dossier du site sur le serveur, terminé par `/`, ex. `www/photoquiz/` |
+| Nom | Type | Exemple |
+|---|---|---|
+| `FTP_PASSWORD` | **secret** (obligatoire) | mot de passe FTP |
+| `FTP_SERVER` | variable ou secret | `ftp.mon-hebergeur.fr` |
+| `FTP_USERNAME` | variable ou secret | identifiant FTP |
+| `FTP_DIR` | variable ou secret | dossier du site sur le serveur, terminé par `/`, ex. `www/photoquiz/` |
+| `FTP_PROTOCOL` | variable (facultative) | `ftps` par défaut (FTP chiffré) ; `ftp` si l'hébergeur ne propose pas FTPS |
 
-Le protocole par défaut est FTPS (FTP chiffré). Si l'hébergeur ne le propose pas, ajouter la *variable* `FTP_PROTOCOL` = `ftp`. Les secrets ne sont jamais visibles, même si le dépôt est public. Un déploiement peut aussi être relancé à la main (*Actions → Tests et déploiement → Run workflow*).
+Un secret n'est plus jamais lisible une fois enregistré (même par vous) et est masqué dans les journaux ; une variable reste visible dans les réglages, ce qui est pratique pour les valeurs non sensibles. Ni l'un ni l'autre n'est visible du public, même si le dépôt est public. Si la configuration est incomplète, le déploiement est ignoré avec un avertissement qui dit ce qui manque. Un déploiement peut aussi être relancé à la main (*Actions → Tests et déploiement → Run workflow*).
 
 Premier déploiement sur un dossier qui contient déjà le site : l'outil renvoie tous les fichiers une fois, puis garde la liste de ce qu'il a envoyé dans `.ftp-deploy-sync-state.json` (protégé par `.htaccess`).
 

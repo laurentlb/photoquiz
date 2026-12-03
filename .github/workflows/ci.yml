@@ -31,33 +31,44 @@ jobs:
         run: npm test
 
   # Envoie public/ sur le serveur par FTP, seulement pour main et si les tests passent.
-  # Secrets à définir dans l'environnement « production » du dépôt (voir README).
+  # Configuration dans l'environnement « production » du dépôt (voir README) :
+  # FTP_PASSWORD en secret ; FTP_SERVER, FTP_USERNAME, FTP_DIR en variable ou en secret.
   deploy:
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment: production
+    env:
+      FTP_SERVER: ${{ vars.FTP_SERVER || secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ vars.FTP_USERNAME || secrets.FTP_USERNAME }}
+      FTP_DIR: ${{ vars.FTP_DIR || secrets.FTP_DIR }}
     steps:
       - uses: actions/checkout@v4
       - name: Vérification de la configuration
         id: check
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          if [ -z "$FTP_SERVER" ]; then
-            echo "::warning::Secrets FTP non configurés : déploiement ignoré (voir README, section Déploiement)."
+          missing=""
+          [ -n "$FTP_SERVER" ] || missing="$missing FTP_SERVER"
+          [ -n "$FTP_USERNAME" ] || missing="$missing FTP_USERNAME"
+          [ -n "$FTP_PASSWORD" ] || missing="$missing FTP_PASSWORD(secret)"
+          [ -n "$FTP_DIR" ] || missing="$missing FTP_DIR"
+          if [ -n "$missing" ]; then
+            echo "::warning::Configuration FTP incomplète, déploiement ignoré. Manque :$missing (voir README, section Déploiement)."
             echo "ok=false" >> "$GITHUB_OUTPUT"
           else
+            case "$FTP_DIR" in */) ;; *) echo "::error::FTP_DIR doit se terminer par /"; exit 1 ;; esac
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Envoi FTP
         if: steps.check.outputs.ok == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: ${{ env.FTP_SERVER }}
+          username: ${{ env.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_DIR }}
+          server-dir: ${{ env.FTP_DIR }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
           local-dir: ./public/
           # Ne jamais toucher aux données ni à la configuration du serveur.
