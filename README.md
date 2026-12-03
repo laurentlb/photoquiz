@@ -51,7 +51,7 @@ Si les gros envois échouent, vérifier `upload_max_filesize` / `post_max_size` 
 
 À chaque push sur `main`, GitHub lance les tests puis, s'ils passent, envoie le contenu de `public/` sur le serveur par FTP (`.github/workflows/ci.yml`). Seuls les fichiers modifiés sont envoyés ; `data/` et `config.php` ne sont jamais touchés.
 
-Configuration, une seule fois, dans le dépôt GitHub : *Settings → Environments → New environment* « production », puis dans cet environnement :
+Configuration, une seule fois, dans le dépôt GitHub : *Settings → Environments → New environment* « FTP deployment », puis dans cet environnement :
 
 | Nom | Type | Exemple |
 |---|---|---|
