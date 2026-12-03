@@ -186,7 +186,6 @@ test('suppression d\'album et de photos', async () => {
 });
 
 test('aucune erreur PHP dans les journaux', () => {
-  const errors = server.logs().split('
-').filter(l => /(Fatal|Warning|Notice|Deprecated)/.test(l));
+  const errors = server.logs().split(/\r?\n/).filter(l => /(Fatal|Warning|Notice|Deprecated)/.test(l));
   assert.deepEqual(errors, []);
 });
