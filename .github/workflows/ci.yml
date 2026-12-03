@@ -36,8 +36,7 @@ jobs:
       - name: Annotation des échecs
         if: failure()
         run: |
-          msg=$(grep -v '^ *$' test-output.txt | tail -c 6000 | sed -e 's/%/%25/g' | sed -e ':a;N;$!ba;s/
-/%0A/g')
+          msg=$(grep -v '^ *$' test-output.txt | tail -c 6000 | awk 'BEGIN{ORS="%0A"} {gsub(/%/,"%25"); print}')
           echo "::error title=Tests::$msg"
 
   # Envoie public/ sur le serveur par FTP, seulement pour main et si les tests passent.
