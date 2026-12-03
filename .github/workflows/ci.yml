@@ -69,7 +69,9 @@ jobs:
             echo "::warning::Configuration FTP incomplète, déploiement ignoré. Manque :$missing (voir README, section Déploiement)."
             echo "ok=false" >> "$GITHUB_OUTPUT"
           else
-            case "$FTP_DIR" in */) ;; *) echo "::error::FTP_DIR doit se terminer par /"; exit 1 ;; esac
+            # L'outil d'envoi exige un dossier terminé par « / ».
+            case "$FTP_DIR" in */) dir="$FTP_DIR" ;; *) dir="$FTP_DIR/" ;; esac
+            echo "dir=$dir" >> "$GITHUB_OUTPUT"
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Envoi FTP
@@ -79,7 +81,7 @@ jobs:
           server: ${{ env.FTP_SERVER }}
           username: ${{ env.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ env.FTP_DIR }}
+          server-dir: ${{ steps.check.outputs.dir }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
           local-dir: ./public/
           # Ne jamais toucher aux données ni à la configuration du serveur.

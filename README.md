@@ -58,7 +58,7 @@ Configuration, une seule fois, dans le dépôt GitHub : *Settings → Environmen
 | `FTP_PASSWORD` | **secret** (obligatoire) | mot de passe FTP |
 | `FTP_SERVER` | variable ou secret | `ftp.mon-hebergeur.fr` |
 | `FTP_USERNAME` | variable ou secret | identifiant FTP |
-| `FTP_DIR` | variable ou secret | dossier du site sur le serveur, terminé par `/`, ex. `www/photoquiz/` |
+| `FTP_DIR` | variable ou secret | dossier du site sur le serveur, ex. `www/photoquiz/` |
 | `FTP_PROTOCOL` | variable (facultative) | `ftps` par défaut (FTP chiffré) ; `ftp` si l'hébergeur ne propose pas FTPS |
 
 Un secret n'est plus jamais lisible une fois enregistré (même par vous) et est masqué dans les journaux ; une variable reste visible dans les réglages, ce qui est pratique pour les valeurs non sensibles. Ni l'un ni l'autre n'est visible du public, même si le dépôt est public. Si la configuration est incomplète, le déploiement est ignoré avec un avertissement qui dit ce qui manque. Un déploiement peut aussi être relancé à la main (*Actions → Tests et déploiement → Run workflow*).
