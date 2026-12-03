@@ -17,18 +17,26 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.1'
           extensions: pdo_sqlite
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
       - name: Vérification de la syntaxe PHP
         run: for f in public/*.php; do php -l "$f"; done
       - name: Tests
-        run: npm test
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee test-output.txt
+      # En cas d'échec, la sortie des tests est recopiée dans le résumé de l'exécution
+      # (lisible sans être connecté à GitHub, contrairement aux journaux).
+      - name: Résumé des tests
+        if: failure()
+        run: |
+          { echo '```'; tail -c 60000 test-output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   # Envoie public/ sur le serveur par FTP, seulement pour main et si les tests passent.
   # Configuration dans l'environnement « production » du dépôt (voir README) :
@@ -43,7 +51,7 @@ jobs:
       FTP_USERNAME: ${{ vars.FTP_USERNAME || secrets.FTP_USERNAME }}
       FTP_DIR: ${{ vars.FTP_DIR || secrets.FTP_DIR }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Vérification de la configuration
         id: check
         env:
